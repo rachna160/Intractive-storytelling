@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Enchanted Forest - Interactive Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Character Creation Modal -->
+    <div id="character-modal" class="modal">
+        <div class="modal-content">
+            <h2>Create Your Character</h2>
+            
+            <div class="character-preview">
+                <div id="character-avatar" class="avatar">
+                    <div class="avatar-face"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="character-name">Character Name:</label>
+                <input type="text" id="character-name" placeholder="Enter your name" maxlength="20">
+            </div>
+
+            <div class="form-group">
+                <label for="character-class">Class:</label>
+                <select id="character-class">
+                    <option value="warrior">Warrior - Strong and brave</option>
+                    <option value="mage">Mage - Wise and magical</option>
+                    <option value="rogue">Rogue - Cunning and agile</option>
+                    <option value="ranger">Ranger - Nature-bound and skilled</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Skin Tone:</label>
+                <div class="color-options">
+                    <button class="color-btn" data-color="#f4c7ab" style="background: #f4c7ab;"></button>
+                    <button class="color-btn" data-color="#e5a572" style="background: #e5a572;"></button>
+                    <button class="color-btn" data-color="#c68642" style="background: #c68642;"></button>
+                    <button class="color-btn" data-color="#8d5524" style="background: #8d5524;"></button>
+                    <button class="color-btn" data-color="#5c3317" style="background: #5c3317;"></button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Hair Color:</label>
+                <div class="color-options">
+                    <button class="color-btn" data-hair="#2c1810" style="background: #2c1810;"></button>
+                    <button class="color-btn" data-hair="#6b4423" style="background: #6b4423;"></button>
+                    <button class="color-btn" data-hair="#d4a574" style="background: #d4a574;"></button>
+                    <button class="color-btn" data-hair="#ff6b35" style="background: #ff6b35;"></button>
+                    <button class="color-btn" data-hair="#ffffff" style="background: #ffffff; border: 2px solid #ccc;"></button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="character-trait">Personality Trait:</label>
+                <select id="character-trait">
+                    <option value="brave">Brave - Fearless in danger</option>
+                    <option value="kind">Kind - Compassionate and caring</option>
+                    <option value="clever">Clever - Quick-witted and smart</option>
+                    <option value="mysterious">Mysterious - Enigmatic and secretive</option>
+                </select>
+            </div>
+
+            <button id="start-adventure" class="start-btn">Begin Adventure</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Background Scene Layer -->
+        <div id="scene-background" class="scene-background"></div>
+        
+        <header>
+            <h1>The Enchanted Forest</h1>
+            <p class="subtitle">A Choose Your Own Adventure</p>
+        </header>
+
+        <!-- Character Info Panel -->
+        <div id="character-panel" class="character-panel">
+            <div class="character-mini-avatar" id="mini-avatar">
+                <div class="mini-avatar-face"></div>
+            </div>
+            <div class="character-info">
+                <h3 id="display-name">Adventurer</h3>
+                <p class="character-class-display" id="display-class">Warrior</p>
+                <p class="character-trait-display" id="display-trait">Brave</p>
+            </div>
+            <div class="audio-controls">
+                <button id="music-toggle" class="audio-btn" title="Toggle Music">🎵</button>
+                <button id="sfx-toggle" class="audio-btn" title="Toggle Sound Effects">🔊</button>
+            </div>
+            <button id="customize-btn" class="customize-btn">Customize</button>
+        </div>
+
+        <main id="story-container">
+            <!-- Scene Illustration -->
+            <div id="scene-illustration" class="scene-illustration">
+                <div class="illustration-overlay"></div>
+            </div>
+
+            <!-- Dialogue System -->
+            <div id="dialogue-box" class="dialogue-box hidden">
+                <div class="dialogue-character">
+                    <div class="dialogue-avatar"></div>
+                    <span class="dialogue-speaker"></span>
+                </div>
+                <div class="dialogue-content">
+                    <p class="dialogue-text"></p>
+                    <button class="dialogue-continue">Continue ➜</button>
+                </div>
+            </div>
+
+            <div id="story-content">
+                <h2 id="story-title">Welcome, Adventurer</h2>
+                <p id="story-text">Loading your adventure...</p>
+                <!-- Typing cursor indicator -->
+                <span id="typing-cursor" class="typing-cursor">|</span>
+            </div>
+
+            <div id="choices-container">
+                <!-- Choices will be dynamically inserted here -->
+            </div>
+
+            <!-- Endings Display -->
+            <div id="endings-display" class="endings-display hidden">
+                <h3>📜 Story Endings Discovered</h3>
+                <div id="endings-list"></div>
+            </div>
+
+            <div id="controls">
+                <button id="restart-btn" class="control-btn">Restart Story</button>
+                <button id="back-btn" class="control-btn" disabled>Go Back</button>
+                <button id="save-game" class="control-btn">Save Game</button>
+                <button id="load-game" class="control-btn">Load Game</button>
+                <button id="view-endings" class="control-btn">View Endings</button>
+            </div>
+        </main>
+
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <footer>
+            <p>Decisions made: <span id="decision-count">0</span> | Items: <span id="items-count">0</span> | Endings: <span id="endings-count">0</span>/8</p>
+        </footer>
+    </div>
+
+    <!-- Audio Elements (hidden) -->
+    <audio id="background-music" loop>
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
